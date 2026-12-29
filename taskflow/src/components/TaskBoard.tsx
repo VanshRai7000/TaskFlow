@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect , useState } from "react";
 import type { Task } from "../types/type";
 import { TaskList } from "./TaskList";
 import type { FilterType } from "./FilterBar";
@@ -49,11 +49,11 @@ export function TaskBoard() {
 
   // console.log("Inside TaskBoard.tsx");
 
-  const [filterr, setFilter] = useLocalStorage<FilterType>("All", "Active");
+  const [filter, setFilter] = useState<FilterType>("All");
 
   const filteredTasks = tasks.filter((task) => {
-    if (filterr === "Active") return !task.completed;
-    if (filterr === "Done") return task.completed;
+    if (filter === "Active") return !task.completed;
+    if (filter === "Done") return task.completed;
 
     return true;
   });
@@ -83,7 +83,7 @@ export function TaskBoard() {
         <AddTaskForm onAddTask={addTask} />
         <div className="list-toolbar">
           <span className="list-label">TASKS</span>
-          <FilterBar filter={filterr} onFilterChange={setFilter} />
+          <FilterBar filter={filter} onFilterChange={setFilter} />
         </div>
         <TaskList
           tasks={filteredTasks}

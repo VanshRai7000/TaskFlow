@@ -15,6 +15,7 @@ export function useLocalStorage<T>(key: string, initialValue: T) {
 
   useEffect(() => {
     localStorage.setItem(key, JSON.stringify(value));
+    // console.log("UseEffect is activated");
   }, [key, value]);
   return [value, setValue] as const;
 }
